@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>МатБақылау — Математикалық БЖБ / ТЖБ платформасы</title>
+  <meta name="description" content="Математика пәнінен БЖБ және ТЖБ өткізуге арналған бақылау платформасы: формула, сурет, PDF тапсырмалар, вкладка ауыстыруды тіркеу және экран скриншот прокторингі." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- KaTeX for crisp math formulas -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23145a4a'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='700' font-size='34' fill='%23ffffff'%3E%E2%88%9A%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+  <!-- Global Navigation (hidden during active student exam) -->
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <button type="button" class="brand" id="brandHomeBtn" aria-label="Басты бетке оралу">
+        <span class="brand-mark" aria-hidden="true">√x</span>
+        <span>
+          МатБақылау
+          <span class="brand-sub">БЖБ / ТЖБ бақылау платформасы</span>
+        </span>
+      </button>
+
+      <div class="topbar-actions">
+        <span class="mode-indicator" id="modeIndicator" title="Деректерді сақтау режимі">Жергілікті режим</span>
+        <button type="button" class="btn btn-secondary btn-sm" id="openTeacherBtn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          Мұғалім панелі
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main View Mount -->
+  <main id="appRoot"></main>
+
+  <footer class="site-foot" id="siteFoot">
+    <span>МатБақылау — оқушылар тек тапсырма берілгенін көріп, шығару жолын қағазға жазады.</span>
+    <span id="footerModeText">GitHub Pages + Firebase-ке дайын нұсқа</span>
+  </footer>
+
+  <!-- Modals / Overlays / Lightbox / Toasts -->
+  <div id="modalRoot"></div>
+  <div id="overlayRoot"></div>
+  <div id="lightboxRoot"></div>
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <!-- Hidden video + canvas for screen share snapshots -->
+  <video id="screenCaptureVideo" autoplay playsinline muted class="hidden"></video>
+  <canvas id="screenCaptureCanvas" class="hidden"></canvas>
+
+  <!-- Scripts (order matters) -->
+  <script src="./js/config.js"></script>
+  <script src="./js/seed.js"></script>
+  <script src="./js/db.js"></script>
+  <script src="./js/proctor.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
