@@ -7,13 +7,8 @@ service cloud.firestore {
     function student() { return signed() && me().role == 'student'; }
 
     match /profiles/{uid} {
-      allow read: if signed() && (request.auth.uid == uid || teacher());
-      allow create: if signed() && request.auth.uid == uid
-        && request.resource.data.uid == uid
-        && request.resource.data.role == 'student'
-        && request.resource.data.name is string
-        && request.resource.data.className is string;
-      allow update, delete: if false;
+      allow read: if signed() && request.auth.uid == uid;
+      allow write: if false;
     }
 
     match /helpPosts/{postId} {
