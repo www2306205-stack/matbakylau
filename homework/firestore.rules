@@ -1,0 +1,48 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signed() { return request.auth != null; }
+    function me() { return get(/databases/$(database)/documents/profiles/$(request.auth.uid)).data; }
+    function teacher() { return signed() && me().role == 'teacher'; }
+    function student() { return signed() && me().role == 'student'; }
+
+    match /profiles/{uid} {
+      allow read: if signed() && (request.auth.uid == uid || teacher());
+      allow create: if signed() && request.auth.uid == uid
+        && request.resource.data.uid == uid
+        && request.resource.data.role == 'student'
+        && request.resource.data.name is string
+        && request.resource.data.className is string;
+      allow update, delete: if false;
+    }
+
+    match /helpPosts/{postId} {
+      allow read: if teacher() || (student() && resource.data.className == me().className);
+      allow create: if student()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.className == me().className
+        && request.resource.data.name == me().name
+        && request.resource.data.topic is string
+        && request.resource.data.stuck is string
+        && request.resource.data.photoData is string
+        && request.resource.data.photoData.size() < 900000
+        && request.resource.data.status == 'open';
+      allow update: if teacher()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'updatedAt'])
+        && request.resource.data.status in ['open', 'done'];
+      allow delete: if teacher();
+
+      match /replies/{replyId} {
+        allow read: if teacher() || (student()
+          && get(/databases/$(database)/documents/helpPosts/$(postId)).data.className == me().className);
+        allow create: if (teacher() || student())
+          && request.resource.data.uid == request.auth.uid
+          && request.resource.data.text is string
+          && request.resource.data.text.size() > 0
+          && request.resource.data.text.size() <= 800
+          && (teacher() || get(/databases/$(database)/documents/helpPosts/$(postId)).data.className == me().className);
+        allow update, delete: if false;
+      }
+    }
+  }
+}
